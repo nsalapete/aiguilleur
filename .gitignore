@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+.env
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+artifacts/
+*.db
+*.db-*
+data/raw/*
+!data/raw/.gitkeep

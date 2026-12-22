@@ -1,0 +1,23 @@
+services:
+  demo:
+    build: .
+    image: aiguilleur
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: ["models:/cache/huggingface"]
+
+  api:
+    image: aiguilleur
+    depends_on: [demo]
+    command: uvicorn --factory src.gateway.api:create_app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      start_period: 40s
+    environment:
+      AIGUILLEUR_ADMIN_KEY: ${AIGUILLEUR_ADMIN_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["models:/cache/huggingface", "gateway:/app/artifacts"]
+
+volumes:
+  models:
+  gateway:

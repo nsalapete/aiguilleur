@@ -1,0 +1,68 @@
+seed: 42
+
+data:
+  examples: data/processed/examples.jsonl
+  outcomes: data/processed/outcomes.jsonl
+  per_usage: 300          # synthetic examples generated for each usage
+  val_fraction: 0.15
+  test_fraction: 0.30
+
+# Tiers MUST be listed from cheapest to most expensive.
+# `price` is in arbitrary units per million tokens. We use the number of
+# parameters (in billions) as a hardware-independent proxy for compute.
+tiers:
+  - name: small
+    backend: transformers
+    model: unsloth/SmolLM2-135M-Instruct
+    price: 0.135
+    max_new_tokens: 96
+    batch_size: 128       # only used by src.collect
+  - name: medium
+    backend: transformers
+    model: Qwen/Qwen3-0.6B
+    price: 0.6
+    max_new_tokens: 96
+    batch_size: 128
+    thinking: false
+  - name: large            # same weights, but allowed to reason first
+    backend: transformers
+    model: Qwen/Qwen3-0.6B
+    price: 0.6
+    max_new_tokens: 768
+    batch_size: 32
+    first_pass_tokens: 320   # src.collect only: long answers are redone with the full limit
+    thinking: true
+
+routers:
+  tfidf:
+    C: 3.0
+    char_ngrams: true
+  knn:
+    encoder: sentence-transformers/all-MiniLM-L6-v2
+    k: 15
+  transformer:
+    encoder: sentence-transformers/all-MiniLM-L6-v2
+    epochs: 8
+    batch_size: 32
+    lr: 5.0e-5
+    usage_loss_weight: 0.5
+    freeze_encoder: false
+    max_length: 192
+
+policy:
+  # Quality we accept to lose against the best single tier on validation data
+  # when the threshold is tuned (0.02 = two accuracy points).
+  tolerance: 0.02
+
+evaluation:
+  bootstrap_samples: 5000
+
+gateway:
+  router: tfidf            # tfidf | knn | transformer
+  artifacts: artifacts
+  database: artifacts/usage.db
+  cache_size: 512
+  cache_ttl_seconds: 600
+  failure_threshold: 3     # consecutive failures before a tier is paused
+  cooldown_seconds: 30
+  max_prompt_chars: 8000

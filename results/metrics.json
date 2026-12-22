@@ -1,0 +1,551 @@
+{
+  "sizes": {
+    "train": 579,
+    "val": 175,
+    "test": 354,
+    "ood": 392
+  },
+  "tiers": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "results": [
+    {
+      "split": "test",
+      "router": "always small",
+      "threshold": 0.5,
+      "accuracy": 0.1073,
+      "ci_low": 0.0763,
+      "ci_high": 0.1412,
+      "cost": 14.6,
+      "cost_saved_vs_best_tier": 0.9279,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        354,
+        0,
+        0
+      ]
+    },
+    {
+      "split": "test",
+      "router": "always medium",
+      "threshold": 0.5,
+      "accuracy": 0.4802,
+      "ci_low": 0.4294,
+      "ci_high": 0.5311,
+      "cost": 39.0,
+      "cost_saved_vs_best_tier": 0.8072,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        0,
+        354,
+        0
+      ]
+    },
+    {
+      "split": "test",
+      "router": "always large",
+      "threshold": 0.5,
+      "accuracy": 0.7373,
+      "ci_low": 0.6921,
+      "ci_high": 0.7825,
+      "cost": 202.5,
+      "cost_saved_vs_best_tier": 0.0,
+      "p_vs_best_tier": 1.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        0,
+        0,
+        354
+      ]
+    },
+    {
+      "split": "test",
+      "router": "random",
+      "threshold": 0.5,
+      "accuracy": 0.452,
+      "ci_low": 0.4011,
+      "ci_high": 0.5056,
+      "cost": 80.3,
+      "cost_saved_vs_best_tier": 0.6036,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        116,
+        124,
+        114
+      ]
+    },
+    {
+      "split": "test",
+      "router": "rules",
+      "threshold": 0.5,
+      "accuracy": 0.565,
+      "ci_low": 0.5141,
+      "ci_high": 0.6158,
+      "cost": 124.2,
+      "cost_saved_vs_best_tier": 0.3867,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        98,
+        106,
+        150
+      ]
+    },
+    {
+      "split": "test",
+      "router": "tfidf",
+      "threshold": 0.54,
+      "accuracy": 0.6977,
+      "ci_low": 0.6497,
+      "ci_high": 0.7458,
+      "cost": 116.3,
+      "cost_saved_vs_best_tier": 0.4256,
+      "p_vs_best_tier": 0.06491,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        20,
+        197,
+        137
+      ]
+    },
+    {
+      "split": "test",
+      "router": "knn",
+      "threshold": 0.6,
+      "accuracy": 0.7006,
+      "ci_low": 0.6525,
+      "ci_high": 0.7458,
+      "cost": 130.2,
+      "cost_saved_vs_best_tier": 0.357,
+      "p_vs_best_tier": 0.05325,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        17,
+        153,
+        184
+      ]
+    },
+    {
+      "split": "test",
+      "router": "transformer",
+      "threshold": 0.64,
+      "accuracy": 0.7175,
+      "ci_low": 0.6695,
+      "ci_high": 0.7627,
+      "cost": 142.6,
+      "cost_saved_vs_best_tier": 0.2956,
+      "p_vs_best_tier": 0.32401,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        18,
+        158,
+        178
+      ]
+    },
+    {
+      "split": "test",
+      "router": "oracle",
+      "accuracy": 0.7966,
+      "cost": 85.8,
+      "cost_saved_vs_best_tier": 0.5764,
+      "tier_share": [
+        110,
+        143,
+        101
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "always small",
+      "threshold": 0.5,
+      "accuracy": 0.0383,
+      "ci_low": 0.0204,
+      "ci_high": 0.0587,
+      "cost": 16.5,
+      "cost_saved_vs_best_tier": 0.9269,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        392,
+        0,
+        0
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "always medium",
+      "threshold": 0.5,
+      "accuracy": 0.4133,
+      "ci_low": 0.3622,
+      "ci_high": 0.4617,
+      "cost": 51.7,
+      "cost_saved_vs_best_tier": 0.771,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        0,
+        392,
+        0
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "always large",
+      "threshold": 0.5,
+      "accuracy": 0.5867,
+      "ci_low": 0.5383,
+      "ci_high": 0.6327,
+      "cost": 225.6,
+      "cost_saved_vs_best_tier": 0.0,
+      "p_vs_best_tier": 1.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        0,
+        0,
+        392
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "random",
+      "threshold": 0.5,
+      "accuracy": 0.3724,
+      "ci_low": 0.324,
+      "ci_high": 0.4209,
+      "cost": 98.8,
+      "cost_saved_vs_best_tier": 0.5619,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        131,
+        131,
+        130
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "rules",
+      "threshold": 0.5,
+      "accuracy": 0.4745,
+      "ci_low": 0.4235,
+      "ci_high": 0.523,
+      "cost": 140.3,
+      "cost_saved_vs_best_tier": 0.3781,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": null,
+      "tier_share": [
+        23,
+        215,
+        154
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "tfidf",
+      "threshold": 0.54,
+      "accuracy": 0.5332,
+      "ci_low": 0.4821,
+      "ci_high": 0.5816,
+      "cost": 158.0,
+      "cost_saved_vs_best_tier": 0.2997,
+      "p_vs_best_tier": 0.00864,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        9,
+        195,
+        188
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "knn",
+      "threshold": 0.6,
+      "accuracy": 0.5255,
+      "ci_low": 0.477,
+      "ci_high": 0.574,
+      "cost": 150.1,
+      "cost_saved_vs_best_tier": 0.3345,
+      "p_vs_best_tier": 0.0049,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        24,
+        178,
+        190
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "transformer",
+      "threshold": 0.64,
+      "accuracy": 0.5051,
+      "ci_low": 0.4541,
+      "ci_high": 0.5536,
+      "cost": 146.7,
+      "cost_saved_vs_best_tier": 0.3495,
+      "p_vs_best_tier": 0.00013,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        12,
+        219,
+        161
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "oracle",
+      "accuracy": 0.6633,
+      "cost": 76.6,
+      "cost_saved_vs_best_tier": 0.6602,
+      "tier_share": [
+        147,
+        148,
+        97
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "split": "test",
+      "router": "tfidf: no character n-grams",
+      "threshold": 0.56,
+      "accuracy": 0.7147,
+      "ci_low": 0.6667,
+      "ci_high": 0.7599,
+      "cost": 114.3,
+      "cost_saved_vs_best_tier": 0.4355,
+      "p_vs_best_tier": 0.302,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        18,
+        193,
+        143
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "tfidf: no character n-grams",
+      "threshold": 0.56,
+      "accuracy": 0.5561,
+      "ci_low": 0.5076,
+      "ci_high": 0.602,
+      "cost": 156.9,
+      "cost_saved_vs_best_tier": 0.3044,
+      "p_vs_best_tier": 0.14801,
+      "usage_macro_f1": 0.9761,
+      "tier_share": [
+        9,
+        189,
+        194
+      ]
+    },
+    {
+      "split": "test",
+      "router": "tfidf: 25% of training data",
+      "threshold": 0.68,
+      "accuracy": 0.6836,
+      "ci_low": 0.6356,
+      "ci_high": 0.7316,
+      "cost": 145.1,
+      "cost_saved_vs_best_tier": 0.2836,
+      "p_vs_best_tier": 0.00188,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        3,
+        148,
+        203
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "tfidf: 25% of training data",
+      "threshold": 0.68,
+      "accuracy": 0.5383,
+      "ci_low": 0.4872,
+      "ci_high": 0.5867,
+      "cost": 179.5,
+      "cost_saved_vs_best_tier": 0.2043,
+      "p_vs_best_tier": 0.00132,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        0,
+        141,
+        251
+      ]
+    },
+    {
+      "split": "test",
+      "router": "knn: k = 1",
+      "threshold": 0.02,
+      "accuracy": 0.6441,
+      "ci_low": 0.5932,
+      "ci_high": 0.6921,
+      "cost": 87.7,
+      "cost_saved_vs_best_tier": 0.5666,
+      "p_vs_best_tier": 7e-05,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        102,
+        148,
+        104
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "knn: k = 1",
+      "threshold": 0.02,
+      "accuracy": 0.4158,
+      "ci_low": 0.3648,
+      "ci_high": 0.4643,
+      "cost": 97.4,
+      "cost_saved_vs_best_tier": 0.568,
+      "p_vs_best_tier": 0.0,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        125,
+        160,
+        107
+      ]
+    },
+    {
+      "split": "test",
+      "router": "knn: k = 50",
+      "threshold": 0.64,
+      "accuracy": 0.6977,
+      "ci_low": 0.6469,
+      "ci_high": 0.7458,
+      "cost": 160.1,
+      "cost_saved_vs_best_tier": 0.2093,
+      "p_vs_best_tier": 0.00131,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        12,
+        72,
+        270
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "knn: k = 50",
+      "threshold": 0.64,
+      "accuracy": 0.5587,
+      "ci_low": 0.5102,
+      "ci_high": 0.6071,
+      "cost": 170.8,
+      "cost_saved_vs_best_tier": 0.2429,
+      "p_vs_best_tier": 0.06143,
+      "usage_macro_f1": 0.9678,
+      "tier_share": [
+        14,
+        101,
+        277
+      ]
+    },
+    {
+      "split": "test",
+      "router": "transformer: no usage loss",
+      "threshold": 0.7,
+      "accuracy": 0.7203,
+      "ci_low": 0.6723,
+      "ci_high": 0.7655,
+      "cost": 136.3,
+      "cost_saved_vs_best_tier": 0.3269,
+      "p_vs_best_tier": 0.42959,
+      "usage_macro_f1": 0.0866,
+      "tier_share": [
+        18,
+        170,
+        166
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "transformer: no usage loss",
+      "threshold": 0.7,
+      "accuracy": 0.5077,
+      "ci_low": 0.4566,
+      "ci_high": 0.5561,
+      "cost": 147.9,
+      "cost_saved_vs_best_tier": 0.3444,
+      "p_vs_best_tier": 0.00019,
+      "usage_macro_f1": 0.0599,
+      "tier_share": [
+        15,
+        213,
+        164
+      ]
+    },
+    {
+      "split": "test",
+      "router": "transformer: frozen encoder",
+      "threshold": 0.58,
+      "accuracy": 0.6977,
+      "ci_low": 0.6469,
+      "ci_high": 0.7458,
+      "cost": 151.2,
+      "cost_saved_vs_best_tier": 0.2532,
+      "p_vs_best_tier": 0.00434,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        1,
+        85,
+        268
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "transformer: frozen encoder",
+      "threshold": 0.58,
+      "accuracy": 0.574,
+      "ci_low": 0.5255,
+      "ci_high": 0.6224,
+      "cost": 171.3,
+      "cost_saved_vs_best_tier": 0.2407,
+      "p_vs_best_tier": 0.35928,
+      "usage_macro_f1": 0.9814,
+      "tier_share": [
+        0,
+        113,
+        279
+      ]
+    },
+    {
+      "split": "test",
+      "router": "transformer: 25% of training data",
+      "threshold": 0.68,
+      "accuracy": 0.726,
+      "ci_low": 0.678,
+      "ci_high": 0.7712,
+      "cost": 191.1,
+      "cost_saved_vs_best_tier": 0.0561,
+      "p_vs_best_tier": 0.21875,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        0,
+        41,
+        313
+      ]
+    },
+    {
+      "split": "ood",
+      "router": "transformer: 25% of training data",
+      "threshold": 0.68,
+      "accuracy": 0.5893,
+      "ci_low": 0.5408,
+      "ci_high": 0.6352,
+      "cost": 194.5,
+      "cost_saved_vs_best_tier": 0.1377,
+      "p_vs_best_tier": 1.0,
+      "usage_macro_f1": 1.0,
+      "tier_share": [
+        0,
+        78,
+        314
+      ]
+    }
+  ]
+}
