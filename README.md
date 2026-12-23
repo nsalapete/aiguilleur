@@ -194,18 +194,32 @@ be added up.
 
 | Cause (label in the file) | `wrong_tier` | `unsolvable` (sample) |
 |---|---|---|
+| Wrong computation, count or code execution (`calcul`) | 27 (31%) | 0 (0%) |
 | Right content, wrong format (`format`) | 24 (28%) | 22 (55%) |
-| Wrong computation or count (`calcul`) | 19 (22%) | 0 |
-| Opposite sentiment (`sentiment_inverse`) | 12 (14%) | 0 |
-| Wrong value picked (`mauvaise_valeur`) | 11 (13%) | 2 (5%) |
+| Opposite sentiment (`sentiment_inverse`) | 12 (14%) | 0 (0%) |
 | No answer within the token limit (`pas_de_reponse`) | 11 (13%) | 7 (18%) |
 | List altered (`liste_alteree`) | 6 (7%) | 7 (18%) |
+| Wrong value extracted (`mauvaise_valeur`) | 3 (3%) | 2 (5%) |
 | Instruction ignored (`consigne_ignoree`) | 3 (3%) | 2 (5%) |
 
-Formatting is the first cause of failure in both groups, and 38 of its 46 cases come
-from unseen phrasings. This is what motivated the lenient grade. It agrees with the
+The table counts the `categorie_finale` column. Wrong `min()` or `max()` results in code
+prompts were first labelled `mauvaise_valeur`; these 8 errors were moved to `calcul`,
+which covers wrong code execution. The original labels are kept in `categorie`.
+
+Computation is the first cause of `wrong_tier` errors, just ahead of formatting, which
+dominates the `unsolvable` sample. 38 of the 46 formatting cases come from unseen phrasings. This is what motivated the lenient grade. It agrees with the
 manual `format` label on 123 of the 126 errors; this figure is optimistic, because one
-rule was fixed after comparing the two. No inter-annotator agreement is reported.
+rule was fixed after comparing the two.
+
+**Agreement between annotators.** Raphaël labelled the same 126 errors in
+`results/error_labelling_raphael.xlsx`. On the original labels, before the disagreements
+were settled, both annotators chose the same cause for 116 of them (92%), with a Cohen's
+kappa of 0.90 (95% bootstrap interval: 0.84 to 0.95). Seven of the ten disagreements
+concern the `min()` and `max()` rule above. All ten were then settled in the
+`categorie_finale` column. Two caveats apply:
+
+- In the file Raphaël first returned, the answers to rows 85 to 125 had slipped by one row and row 84 had none. They were realigned using the numbers and words quoted in the comments; Raphaël then labelled row 84 and confirmed the realigned rows. Without realignment, agreement would be 71%.
+- The labels of the first three rows were visible to him. Without these rows, agreement is still 92%.
 
 ### Limitations
 

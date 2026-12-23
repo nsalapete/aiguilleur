@@ -10,7 +10,7 @@ authors. This file maps each required section to the material in the repository.
 | Related work (10+ papers) | README references as a start | Read each paper, position this work |
 | Methodology | `src/preprocessing.py`, `models/`, `configs/config.yaml` | Tasks, splits, routers, loss, threshold tuning |
 | Experiments | `results/metrics.json`, `notebooks/analysis.ipynb` | Baselines, ablations, intervals, McNemar tests |
-| Error analysis (2+ pages) | `results/error_labelling.xlsx`, README table | Discuss each cause with examples from the comments |
+| Error analysis (2+ pages) | `results/error_labelling.xlsx`, `results/error_labelling_raphael.xlsx`, README table | Discuss each cause with examples from the comments |
 | Discussion | README limitations | Validity of synthetic prompts, cost proxy, ethics |
 | Conclusion | README future work | |
 
@@ -23,3 +23,4 @@ authors. This file maps each required section to the material in the repository.
 5. Why can no fallback happen once part of an answer has been streamed?
 6. Why does the cache key contain the client name?
 7. Why do the strict and lenient grades lead to different conclusions on known phrasings?
+8. What does Cohen's kappa add to the raw agreement rate, and why compute it before settling disagreements?
