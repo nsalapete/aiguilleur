@@ -62,6 +62,13 @@ def evaluate(
     if usage:
         predicted = [usage[0][i] for i in usage[1].argmax(axis=1)]
         usage_f1 = round(float(f1_score(table.usages, predicted, average="macro")), 4)
+    forgiving = {}
+    if table.lenient is not None:
+        # Same decisions, graded on content only. Routers are still trained on strict grades.
+        values, best = table.lenient[rows, choice], int(table.lenient.mean(axis=0).argmax())
+        forgiving = {"lenient_accuracy": round(float(values.mean()), 4),
+                     "lenient_loss": round(float(table.lenient[:, best].mean() - values.mean()), 4),
+                     "lenient_p_vs_best_tier": round(mcnemar(values, table.lenient[:, best]), 5)}
     return {
         "router": name,
         "threshold": threshold,
@@ -72,6 +79,7 @@ def evaluate(
         "cost_saved_vs_best_tier": round(1 - float(cost.mean() / table.cost[:, reference].mean()), 4),
         "p_vs_best_tier": round(mcnemar(correct, table.success[:, reference]), 5),
         "usage_macro_f1": usage_f1,
+        **forgiving,
         "tier_share": np.bincount(choice, minlength=len(config["tiers"])).tolist(),
     }, choice
 
@@ -106,14 +114,18 @@ def markdown_tables(results: list[dict], ablations: list[dict]) -> str:
     for heading, rows in (("Results", results), ("Ablations", ablations)):
         for split, title in titles.items():
             lines = [f"### {heading}: {title}", "",
-                     "| Router | Accuracy (95% CI) | Cost | Saved vs best tier | McNemar p | Usage F1 |",
-                     "|---|---|---|---|---|---|"]
+                     "| Router | Accuracy (95% CI) | McNemar p | Lenient accuracy | Lenient p | Cost "
+                     "| Saved vs best tier | Usage F1 |",
+                     "|---|---|---|---|---|---|---|---|"]
             for row in (r for r in rows if r["split"] == split):
                 interval = f" ({row['ci_low']:.1%} to {row['ci_high']:.1%})" if "ci_low" in row else ""
-                p, f1 = row.get("p_vs_best_tier"), row.get("usage_macro_f1")
-                p_text = "" if p is None else "<0.001" if p < 0.001 else f"{p:.3f}"
-                lines.append(f"| {row['router']} | {row['accuracy']:.1%}{interval} | {row['cost']:.0f} | "
-                             f"{row['cost_saved_vs_best_tier']:.1%} | {p_text} | {'' if f1 is None else f'{f1:.3f}'} |")
+                f1, lenient = row.get("usage_macro_f1"), row.get("lenient_accuracy")
+                strict_p, lenient_p = (
+                    "" if p is None else "<0.001" if p < 0.001 else f"{p:.3f}"
+                    for p in (row.get("p_vs_best_tier"), row.get("lenient_p_vs_best_tier")))
+                lines.append(f"| {row['router']} | {row['accuracy']:.1%}{interval} | {strict_p} | "
+                             f"{'' if lenient is None else f'{lenient:.1%}'} | {lenient_p} | {row['cost']:.0f} | "
+                             f"{row['cost_saved_vs_best_tier']:.1%} | {'' if f1 is None else f'{f1:.3f}'} |")
             blocks.append("\n".join(lines))
     return "\n\n".join(blocks) + "\n"
 
@@ -162,7 +174,7 @@ def main() -> None:
                                    "succeeding": "|".join(n for n, s in zip(names, part.success[i]) if s),
                                    "usage": example["usage"], "lang": example["lang"],
                                    "difficulty": example["difficulty"], "id": example["id"],
-                                   "prompt": example["prompt"], "manual_category": "", "comment": ""})
+                                   "prompt": example["prompt"]})
         results.append({"split": split, **oracle(part)})
 
     ablations = []
@@ -180,7 +192,7 @@ def main() -> None:
     pd.DataFrame(curves).to_csv(folder / "curves.csv", index=False)
     pd.DataFrame(errors).to_csv(folder / "routing_errors.csv", index=False)
     columns = ["split", "router", "accuracy", "ci_low", "ci_high", "cost", "cost_saved_vs_best_tier",
-               "p_vs_best_tier", "usage_macro_f1", "tier_share"]
+               "p_vs_best_tier", "lenient_accuracy", "lenient_p_vs_best_tier", "tier_share"]
     pd.set_option("display.width", 220, "display.max_columns", 20, "display.max_rows", 100)
     print(pd.DataFrame(results)[columns].to_string(index=False))
     print(pd.DataFrame(ablations)[columns].to_string(index=False))

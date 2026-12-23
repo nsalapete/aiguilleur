@@ -15,7 +15,7 @@ from models.baseline import TfidfRouter
 from models.utils import Router, choose_tier, set_seed
 from src.config import DEFAULT_CONFIG, load_config, resolve
 from src.preprocessing import read_jsonl
-from src.scoring import is_correct
+from src.scoring import is_correct, is_correct_lenient
 
 LEARNED = ["tfidf", "knn", "transformer"]
 
@@ -27,6 +27,7 @@ class Table:
     examples: list[dict]
     success: np.ndarray  # (prompts, tiers), 0 or 1
     cost: np.ndarray  # (prompts, tiers), price units per million requests
+    lenient: np.ndarray | None = None  # like ``success``, but forgiving about presentation
 
     @property
     def prompts(self) -> list[str]:
@@ -40,7 +41,8 @@ class Table:
 
     def subset(self, keep: np.ndarray) -> "Table":
         """Select rows by index."""
-        return Table([self.examples[i] for i in keep], self.success[keep], self.cost[keep])
+        lenient = None if self.lenient is None else self.lenient[keep]
+        return Table([self.examples[i] for i in keep], self.success[keep], self.cost[keep], lenient)
 
     def split(self, name: str) -> "Table":
         """Select one dataset split."""
@@ -64,7 +66,10 @@ def load_table(config: dict[str, Any]) -> Table:
     cost = np.array([[
         t["price"] * (outcomes[e["id"]][t["name"]]["prompt_tokens"] + outcomes[e["id"]][t["name"]]["completion_tokens"])
         for t in tiers] for e in examples])
-    return Table(examples, success, cost)
+    lenient = np.array([[
+        int(is_correct_lenient(outcomes[e["id"]][t["name"]]["output"], e["answer"], e["scorer"], e["prompt"]))
+        for t in tiers] for e in examples])
+    return Table(examples, success, cost, lenient)
 
 
 def build_router(kind: str, config: dict[str, Any], **overrides: Any) -> Router:

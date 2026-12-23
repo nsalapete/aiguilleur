@@ -13,7 +13,7 @@ from src.config import load_config
 from src.evaluation import bootstrap_interval, error_kind, evaluate, mcnemar, oracle
 from src.inference import RoutingEngine
 from src.preprocessing import USAGES, generate_examples
-from src.scoring import is_correct, strip_reasoning
+from src.scoring import is_correct, is_correct_lenient, strip_reasoning
 from src.training import Table, tune_threshold
 
 
@@ -63,6 +63,26 @@ def test_generation_rejects_bad_fractions():
 ])
 def test_grading(output, answer, scorer, expected):
     assert is_correct(output, answer, scorer) is expected
+
+
+@pytest.mark.parametrize("output, answer, scorer, expected", [
+    ("**Order Number:** 72347\n\nAnything else?", "72347", "text", True),
+    ("It goes to Turin", "Austin", "text", False),
+    ("example.com", "yanis7@example.com", "text", False),
+    ("Hello, Awa here. My order 48213 should be delivered to Porto.", "Porto", "text", False),
+    ("STONE TICKET RIVER", "STONE, TICKET, RIVER", "text", True),
+    ("STONE TIKET RIVER", "STONE, TICKET, RIVER", "text", False),
+    ("apple, apple, forest", "apple, forest", "text", False),
+    ("It prints **`26`**, the max of [26, 22, 16].", "26", "number", True),
+    ("It prints **`51`** because 27 + 4 = 31, no, 3", "31", "number", False),
+    ("The customer left happy.", "positive", "label", True),
+    ("The customer is not happy.", "positive", "label", False),
+    ("The customer is not happy.", "negative", "label", True),
+    ("<think>**7**</think>", "7", "number", False),
+])
+def test_lenient_grading(output, answer, scorer, expected):
+    prompt = "Extract the city.\nHello, Awa here. My order 48213 should be delivered to Porto."
+    assert is_correct_lenient(output, answer, scorer, prompt) is expected
 
 
 def test_unknown_scorer_is_rejected():
