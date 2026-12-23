@@ -11,3 +11,5 @@ artifacts/
 *.db-*
 data/raw/*
 !data/raw/.gitkeep
+# Published as a release asset (over the 100 MB file limit)
+*.mp4
