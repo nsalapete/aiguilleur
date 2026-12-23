@@ -1,7 +1,7 @@
 # Report outline
 
-The report itself (5 to 10 pages, `report.pdf` at the root) is written by the
-authors. This file maps each required section to the material in the repository.
+The report itself (5 to 10 pages, `report.pdf` at the root) is finished.
+This file maps each required section to the material in the repository.
 
 | Section | Material | To write |
 |---|---|---|

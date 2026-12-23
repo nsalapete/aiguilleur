@@ -310,7 +310,8 @@ aiguilleur/
 │   └── gateway/            backends, storage, service, HTTP API
 ├── notebooks/              exploration and analysis
 ├── results/                metrics, curves, routing errors and manual labels
-├── report/OUTLINE.md       plan of the technical report
+├── report.pdf              technical report
+├── report/OUTLINE.md       where each section of the report finds its material
 └── tests/
 ```
 
@@ -331,4 +332,4 @@ aiguilleur/
 - McNemar (1947). *Note on the sampling error of the difference between correlated proportions or percentages.*
 - Models: [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct), [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B), [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 
-This code was developed with the help of a coding agent (Claude Code).
+This code was developed with the help of a coding agent (Claude Code). ChatGPT was used for the report: literature review, data checks, additional analyses, drafting, revision and typesetting.
